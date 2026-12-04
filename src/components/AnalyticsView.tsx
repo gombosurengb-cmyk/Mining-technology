@@ -43,7 +43,7 @@ export function AnalyticsView({ overview }: AnalyticsViewProps) {
         q.usedPriceIndex,
       ]),
     ];
-    downloadCsv('huderindex-market-research-2025-2026.csv', rows);
+    downloadCsv('mining-market-research-2025-2026.csv', rows);
   };
 
   return (

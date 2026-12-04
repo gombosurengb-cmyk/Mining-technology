@@ -156,7 +156,7 @@ export function B2BCrmView({
         STAGE_LABELS_MN[c.stage],
       ]),
     ];
-    downloadCsv('huderindex-b2b-contacts.csv', rows);
+    downloadCsv('mining-b2b-contacts.csv', rows);
   };
 
   return (
@@ -499,7 +499,7 @@ export function B2BCrmView({
                     onClick={() =>
                       downloadMeetingIcs({
                         id: mtg.id,
-                        title: `ХүдэрИндекс B2B уулзалт: ${mtg.companyName}`,
+                        title: `Уул уурхайн бирж B2B уулзалт: ${mtg.companyName}`,
                         description: mtg.agenda,
                         location: mtg.locationOrLink,
                         scheduledAt: mtg.scheduledAt,

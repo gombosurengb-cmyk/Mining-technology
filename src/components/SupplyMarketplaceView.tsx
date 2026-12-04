@@ -85,7 +85,7 @@ export function SupplyMarketplaceView({
         item.supplierName,
       ]),
     ];
-    downloadCsv('huderindex-supply-listings.csv', rows);
+    downloadCsv('mining-supply-listings.csv', rows);
   };
 
   return (
@@ -273,7 +273,7 @@ export function SupplyMarketplaceView({
 
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div>
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
                       <span>{item.brand}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono tabular-nums">{item.year} он</span>
@@ -281,6 +281,8 @@ export function SupplyMarketplaceView({
                       <span>{CONDITION_LABELS_MN[item.condition]}</span>
                       <span aria-hidden="true">·</span>
                       <span>{item.region}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono tabular-nums">{item.createdAt}</span>
                     </div>
 
                     <h3 className="mt-1.5 text-base font-semibold text-slate-900 leading-snug group-hover:text-amber-800 transition-colors">

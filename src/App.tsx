@@ -36,6 +36,9 @@ import {
   SubmitProposalModal,
 } from './components/Modals.tsx';
 import {
+  formatMongoliaDateTime,
+} from './utils/formatters.ts';
+import {
   ContactMatchDrawer,
   CreateContactModal,
   ScheduleMeetingModal,
@@ -312,9 +315,9 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
-            className="text-lg font-extrabold tracking-tight text-slate-900 font-display whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-base font-extrabold tracking-tight text-slate-900 font-display whitespace-nowrap shrink-0 cursor-pointer"
           >
-            ХүдэрИндекс
+            Уул уурхайн бирж
           </button>
         </div>
 
@@ -340,7 +343,13 @@ export default function App() {
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-200 space-y-2">
+        <div className="p-4 border-t border-slate-200 space-y-2.5">
+          <div className="px-1 text-[11px] text-slate-500">
+            <span>Шинэчилсэн: </span>
+            <span className="font-mono tabular-nums text-slate-700">
+              {formatMongoliaDateTime(mongoliaFeed.lastSyncedAt)}
+            </span>
+          </div>
           <button
             type="button"
             onClick={() => setShowRfqHistory(true)}
@@ -360,8 +369,8 @@ export default function App() {
         <div className="fixed inset-0 z-50 lg:hidden bg-slate-900/40 flex">
           <div className="w-72 bg-white h-full border-r border-slate-200 flex flex-col">
             <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200">
-              <span className="text-lg font-extrabold tracking-tight text-slate-900 font-display">
-                ХүдэрИндекс
+              <span className="text-base font-extrabold tracking-tight text-slate-900 font-display">
+                Уул уурхайн бирж
               </span>
               <button
                 type="button"
@@ -426,7 +435,7 @@ export default function App() {
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="text-slate-400 hidden sm:inline whitespace-nowrap">ХүдэрИндекс</span>
+              <span className="text-slate-400 hidden sm:inline whitespace-nowrap">Уул уурхайн бирж</span>
               <span className="text-slate-300 hidden sm:inline">/</span>
               <h1 className="font-semibold text-slate-900 truncate">{activeNav.label}</h1>
             </div>

@@ -54,6 +54,37 @@ export function downloadCsv(filename: string, rows: Array<Array<string | number>
   URL.revokeObjectURL(url);
 }
 
+export function formatMongoliaDateTime(isoString: string): string {
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return isoString;
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Ulaanbaatar',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(date);
+
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${get('year')}-${get('month')}-${get('day')} ${get('hour')}:${get('minute')}`;
+}
+
+export function formatMongoliaDate(isoString: string): string {
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return isoString;
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Ulaanbaatar',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date);
+
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${get('year')} оны ${get('month')}-р сарын ${get('day')}`;
+}
+
 export function downloadMeetingIcs(params: {
   id: string;
   title: string;
@@ -70,9 +101,9 @@ export function downloadMeetingIcs(params: {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//HuderIndex//B2B Meeting//MN',
+    'PRODID:-//MiningPlatform//B2B Meeting//MN',
     'BEGIN:VEVENT',
-    `UID:${params.id}@huderindex.mn`,
+    `UID:${params.id}@mining-platform.mn`,
     `DTSTART:${formatIcsDate(dt)}`,
     `DTEND:${formatIcsDate(endDt)}`,
     `SUMMARY:${params.title.replace(/\n/g, ' ')}`,

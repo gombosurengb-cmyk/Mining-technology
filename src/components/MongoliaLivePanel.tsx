@@ -1,6 +1,6 @@
-import { CloudSnow, RefreshCw } from 'lucide-react';
+import { CalendarDays, CloudSnow, RefreshCw } from 'lucide-react';
 import type { MongoliaLiveFeed } from '../types/market.ts';
-import { formatNumber } from '../utils/formatters.ts';
+import { formatMongoliaDate, formatMongoliaDateTime, formatNumber } from '../utils/formatters.ts';
 
 interface MongoliaLivePanelProps {
   feed: MongoliaLiveFeed;
@@ -9,10 +9,8 @@ interface MongoliaLivePanelProps {
 }
 
 export function MongoliaLivePanel({ feed, syncing, onSyncNow }: MongoliaLivePanelProps) {
-  const formattedTime = new Date(feed.lastSyncedAt).toLocaleTimeString('mn-MN', {
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+  const formattedDateTime = formatMongoliaDateTime(feed.lastSyncedAt);
+  const formattedDateLabel = formatMongoliaDate(feed.lastSyncedAt);
 
   return (
     <section
@@ -24,10 +22,18 @@ export function MongoliaLivePanel({ feed, syncing, onSyncNow }: MongoliaLivePane
           <h2 className="text-base font-bold text-slate-900">
             Монгол Улсын уул уурхай, санхүүгийн бодит дата (Автомат таталт)
           </h2>
-          <p className="mt-0.5 text-xs text-slate-600">
-            Эх сурвалж: {feed.sources.join(' · ')} · Сүүлд шинэчилсэн:{' '}
-            <span className="font-mono tabular-nums text-slate-800">{formattedTime}</span> ·{' '}
-            {feed.syncStatus === 'live' ? 'Шууд татагдсан' : 'Кэш өгөгдөл'}
+          <p className="mt-1 text-xs text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="inline-flex items-center gap-1 font-medium text-slate-800">
+              <CalendarDays className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+              <span>Мэдээлэл шинэчлэлтийн өдөр:</span>
+              <strong className="font-mono tabular-nums text-slate-900">
+                {formattedDateLabel} ({formattedDateTime})
+              </strong>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>Эх сурвалж: {feed.sources.join(', ')}</span>
+            <span aria-hidden="true">·</span>
+            <span>{feed.syncStatus === 'live' ? 'Шууд татагдсан' : 'Кэш өгөгдөл'}</span>
           </p>
         </div>
 
@@ -59,7 +65,7 @@ export function MongoliaLivePanel({ feed, syncing, onSyncNow }: MongoliaLivePane
             ))}
           </div>
           <p className="mt-3 text-xs text-slate-500 font-mono tabular-nums">
-            Ханшийн огноо: {feed.currencies[0]?.rateDate ?? 'Өнөөдөр'}
+            Ханшийн сар өдөр: {feed.currencies[0]?.rateDate ?? formattedDateTime.slice(0, 10)}
           </p>
         </div>
 

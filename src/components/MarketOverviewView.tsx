@@ -8,7 +8,7 @@ import type {
   MongoliaLiveFeed,
 } from '../types/market.ts';
 import { CATEGORY_LABELS_MN } from '../types/market.ts';
-import { formatUsd } from '../utils/formatters.ts';
+import { formatMongoliaDate, formatMongoliaDateTime, formatUsd } from '../utils/formatters.ts';
 import { SupplyDemandChart } from './Charts.tsx';
 import { MongoliaLivePanel } from './MongoliaLivePanel.tsx';
 
@@ -64,6 +64,17 @@ export function MarketOverviewView({
 
   return (
     <div className="space-y-8">
+      {/* Update Date Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <span>
+          Мэдээлэл шинэчилсэн өдөр:{' '}
+          <strong className="font-mono tabular-nums text-slate-900">
+            {formatMongoliaDate(mongoliaFeed.lastSyncedAt)} ({formatMongoliaDateTime(mongoliaFeed.lastSyncedAt)})
+          </strong>
+        </span>
+        <span className="text-slate-500">Автомат шинэчлэлт: 15 минут тутамд</span>
+      </div>
+
       {/* KPI Summary Strip */}
       <section aria-label="Зах зээлийн үндсэн үзүүлэлтүүд">
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
